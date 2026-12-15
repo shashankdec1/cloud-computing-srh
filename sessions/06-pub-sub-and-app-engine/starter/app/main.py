@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 """Carrier webhook for air shipment events.
 
 Airlines call POST /events with one event as JSON, like a webhook. The app
@@ -45,8 +46,8 @@ def receive_event():
     if missing:
         return jsonify(error=f"missing fields: {', '.join(missing)}"), 400
 
-    # TODO (step 3): ocean events belong on Kafka, not here. Return a 400 with
-    # a clear error if event["mode"] isn't "AIR".
+    if event["mode"] != "AIR":
+        return jsonify(error="Only AIR events are accepted. Ocean events belong on Kafka."), 400
 
     client = publisher()
     topic_path = client.topic_path(PROJECT_ID, TOPIC)
@@ -54,7 +55,7 @@ def receive_event():
     try:
         future = client.publish(
             topic_path,
-            json.dumps(event).encode(),
+            json.dumps({**event, "received_at": datetime.now(timezone.utc).isoformat()}).encode(),
             ordering_key=key,
             # Attributes travel with the message; subscribers can filter on them.
             event_type=event["event_type"],
