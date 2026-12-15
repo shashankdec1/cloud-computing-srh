@@ -63,28 +63,44 @@ large-scale batch processing engine.
 
 ## Monthly Cost Estimate
 
-| Service | Monthly Planning Allowance |
+Source: Google Cloud Pricing Calculator
+Date: 2026-12-15
+Region: Frankfurt (europe-west3), where applicable
+
+| Service | Estimated Monthly Cost |
 |---|---:|
-| Cloud Storage | $5 |
-| Pub/Sub | $5 |
-| Cloud Run and file adapter | $15 |
-| BigQuery | $20 |
-| Cloud Logging and Monitoring | $10 |
-| Looker Studio Standard | $0 |
-| Networking and miscellaneous | $10 |
-| Total | $65 |
-| Customer Budget | $120 |
-| Remaining Budget | $55 |
+| Cloud Storage | $0.26 |
+| Pub/Sub | $0.06 |
+| Cloud Run | $3.54 |
+| BigQuery On-Demand | $0.07 |
+| Cloud Logging | $0.05 |
+| Looker Studio Standard | $0.00 |
+| Calculator Total | $3.97 |
+| Customer Budget | $120.00 |
+| Remaining Budget | $116.03 |
 
-The proposed allocation uses 54.17% of the budget,
-leaving 45.83% for unexpected usage and growth.
+Budget utilization: 3.31%.
 
-These are provisional planning allowances for a
-low-volume workload, not verified pricing quotes.
-Actual costs depend on region, event volume, storage,
-query frequency and processing time.
+The calculator total differs from the sum of displayed
+service prices by one cent due to rounding.
+
+The proposed architecture fits the customer budget
+under the modeled low-volume workload assumptions.
+
+Usage assumptions:
+- Cloud Storage: 10 GB.
+- Pub/Sub: approximately 1 GB published per month.
+- Cloud Run: 100,000 requests per month.
+- BigQuery: 10 GB active logical storage and 1 GB
+  streaming inserts.
+- Cloud Logging: 5 GiB with one month of retention.
+
+The final BigQuery query volume requires confirmation.
+Monitoring, alerting, additional networking and
+production workload costs require further validation.
+
+The five-minute freshness target must be tested
+during implementation.
 
 Pricing calculator:
 https://cloud.google.com/products/calculator
-
-Calculator validation and load testing are pending.
