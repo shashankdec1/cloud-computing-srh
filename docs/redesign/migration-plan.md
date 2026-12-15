@@ -190,3 +190,107 @@ not a verified production cost.
 
 This document is the first migration plan.
 It will be refined during the redesign lab.
+
+## Workshop 12 - Production migration controls
+
+### Migration strategy
+
+Use phased migration with parallel processing,
+historical backfill and controlled customer cutover.
+
+Keep V1 operational until V2 acceptance is approved.
+
+Use independent Pub/Sub subscriptions to prevent
+the two pipelines competing for the same messages.
+
+Use stable event identifiers for deduplication.
+
+### Production acceptance gates
+
+| Control | Acceptance criterion |
+|---|---|
+| Data completeness | No unexplained missing events |
+| Data integrity | Reconciled shipment records |
+| Deduplication | No duplicate business records |
+| Normal freshness | Within 5 minutes |
+| Launch notifications | Within 2 minutes |
+| Tenant isolation | All authorization tests pass |
+| Availability | 99.5% monthly target |
+| Regional RPO | Maximum 1 hour |
+| Regional RTO | Proposed maximum 2 hours |
+| Platform budget | Maximum $1500/month |
+| Brightwave budget | Maximum $120/month |
+| Tenant deletion | Complete within 30 days |
+
+Monthly availability requires sufficient observation
+and cannot be established by a short migration test.
+
+### Cutover strategy
+
+1. Validate V2 staging.
+2. Backfill historical data.
+3. Start independent parallel processing.
+4. Compare V1 and V2 results.
+5. Redirect a controlled portion of standard traffic.
+6. Monitor freshness, errors and backlog.
+7. Increase traffic after acceptance checks.
+8. Complete cutover after formal approval.
+9. Retain V1 during the rollback window.
+10. Decommission V1 after reconciliation.
+
+### Rollback triggers
+
+- Missing or corrupted shipment records.
+- Unauthorized cross-tenant access.
+- Confidential shipment exposure.
+- Persistent freshness violations.
+- Unrecoverable processing backlog.
+- Unapproved expenditure increases.
+
+### Rollback procedure
+
+Stop further migration.
+
+Redirect eligible standard traffic to V1.
+
+Preserve unprocessed events and recovery checkpoints.
+
+Never redirect confidential launch data into V1.
+
+Contain security incidents and revoke affected access.
+
+Reconcile events before restarting migration.
+
+### Migration cost scenario
+
+Optimized V2 target: $1100/month.
+V1 monthly budget proxy: $120.
+Parallel operation: 14 days.
+
+Additional V1 cost = 120 * 14 / 30 = $56.
+
+Illustrative migration-month cost = $1156.
+
+Remaining combined budget = $344.
+
+This excludes additional backfill, temporary storage,
+engineering labour and unmeasured recovery costs.
+
+The optimized V2 cost is a target, not a verified
+production estimate.
+
+### Highest migration risk
+
+The highest identified risk is inconsistent data
+or authorization during parallel processing and cutover.
+
+Mitigate through independent subscriptions,
+event reconciliation, automated isolation tests,
+controlled traffic switching and rollback readiness.
+
+### Final approval
+
+Production migration requires approval from
+engineering, security and the customer representative.
+
+No migration has been executed as part of this redesign.
