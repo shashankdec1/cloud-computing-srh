@@ -35,3 +35,29 @@ Sessions run 16:30–19:00 in seminar room 1.4.
 - `project/` — brief, report template, marking criteria
 - `architecture/` — reference architecture
 - `event-generator/` — the shipment event generator used from session 2
+
+## Production Readiness
+
+### Continuous Integration
+GitHub Actions validates Terraform configurations
+and runs automated Python tests on pushes and
+pull requests.
+
+CI was tested by introducing a Terraform formatting
+error and subsequently correcting it.
+
+### Monitoring and Alerting
+Launch customer: Brightwave Electronics (SHP03).
+
+- Freshness target: 5 minutes.
+- Alert threshold: 3 minutes.
+- Monitored subscription: air-events-dataflow.
+- Notification method: Email.
+- Monitoring platform: Google Cloud Monitoring.
+- Alert drill: Successfully triggered on 15 December 2026.
+
+### Budget Management
+- Monthly customer budget: $120.
+- Budget notifications: 50%, 90% and forecast 100%.
+- Budget alerts do not automatically stop resources.
+
