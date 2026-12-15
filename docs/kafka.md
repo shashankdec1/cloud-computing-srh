@@ -157,3 +157,15 @@ Partition:5	SHP03	DELIVERED
 Partition:5	SHP05	DELIVERED
 Partition:2	SHP01	BOOKED
 ```
+
+## Executive Report Consumer Group
+
+```text
+
+Consumer group 'exec-report' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+exec-report     ocean-events    0          0               806             806             -               -               -
+exec-report     ocean-events    1          0               841             841             -               -               -
+exec-report     ocean-events    2          20              917             897             -               -               -
+```
