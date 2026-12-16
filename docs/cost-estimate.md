@@ -303,3 +303,48 @@ production budgets are specified in USD.
 
 Production pricing, worker sizing and Brightwave
 budget compliance remain subject to validation.
+
+## Workshop 14 - Original platform cost verification
+
+Source: Google Cloud Pricing Calculator
+Date: 2026-12-15
+Region: europe-west3
+Evidence: ADR 001 and Git commit 308da64.
+
+| Service | Estimated monthly cost |
+|---|---:|
+| Cloud Storage | $0.26 |
+| Pub/Sub | $0.06 |
+| Cloud Run | $3.54 |
+| BigQuery | $0.07 |
+| Cloud Logging | $0.05 |
+| Looker Studio Standard | $0.00 |
+| Calculator total | $3.97 |
+| Customer budget | $120.00 |
+| Projected headroom | $116.03 |
+
+Budget utilization: 3.31%.
+
+The one-cent difference between the displayed
+service prices and calculator total is rounding.
+
+Assumptions:
+- Cloud Storage: 10 GB.
+- Pub/Sub: 1 GB per month.
+- Cloud Run: 100,000 requests per month.
+- BigQuery: 10 GB storage and 1 GB streaming inserts.
+- Cloud Logging: 5 GiB.
+
+Historical workshop expenditure:
+- Gross usage: EUR 4.31.
+- Reported savings: EUR 1.65.
+- Net cost: EUR 2.66.
+
+Limitations:
+The calculator models the proposed low-volume
+Cloud Run architecture, not the continuously
+running Dataflow implementation.
+
+Actual production costs, query volume, networking,
+monitoring and end-to-end freshness require
+further validation.

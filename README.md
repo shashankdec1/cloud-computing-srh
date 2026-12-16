@@ -61,3 +61,26 @@ Launch customer: Brightwave Electronics (SHP03).
 - Budget notifications: 50%, 90% and forecast 100%.
 - Budget alerts do not automatically stop resources.
 
+
+## Brightwave Electronics - Individual Project
+
+Launch customer: SHP03
+
+### Project documentation
+
+- [Project report](docs/project-report.md)
+- [Original architecture](docs/architecture/brightwave-platform.md)
+- [Redesigned architecture](docs/architecture/v2.md)
+- [Customer metrics](docs/metrics.md)
+- [Cost analysis](docs/cost-estimate.md)
+- [Architecture decisions](docs/adr/)
+- [Migration plan](docs/redesign/migration-plan.md)
+- [Requirements traceability](docs/redesign/requirements-traceability.md)
+- [Operational runbooks](docs/runbooks/)
+- [AI usage](project/prompts/ai-usage.md)
+
+### Project status
+
+Workshops 1-13 completed.
+Architecture redesign documented as a proposal.
+Production validation and board feedback pending.
