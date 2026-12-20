@@ -4,8 +4,8 @@
 **University:** SRH University Hamburg
 **Module:** Cloud Computing and Data Architectures
 **Launch customer:** Brightwave Electronics (SHP03)
-**Date:** 16 December 2026
-**Status:** Pre-board report draft
+**Date:** 20 December 2026
+**Status:** Final report
 
 ## 1. Architecture and why
 
@@ -281,9 +281,30 @@ validation costs remain unverified.
 [Migration plan](redesign/migration-plan.md)
 [Capacity planning](redesign/capacity-planning.md)
 
-### Post-board feedback
+### Post-board feedback and design review
 
-Pending the architecture board on 16 December
-2026. I will document the feedback, resulting
-design changes and reasons before final submission.
+During the architecture board on 16 December 2026,
+Professor Shyam questioned the risks of my proposed
+architecture and asked me to justify choosing Kappa
+instead of Lambda.
 
+I explained that Brightwave Electronics has a
+limited monthly budget of $120. Lambda requires
+separate batch and streaming processing paths,
+increasing operational complexity and potentially
+infrastructure costs. I selected Kappa to simplify
+processing, support event replay and reduce
+duplicated processing logic.
+
+The board did not require architectural changes.
+Following the discussion, I retained Kappa and
+strengthened my final report's risk assessment,
+focusing on streaming pipeline failures, duplicate
+events, processing backlogs, replay correctness
+and cost overruns.
+
+I identified monitoring, idempotent event processing,
+durable raw-event storage and controlled rollback as
+key mitigations. These measures are part of the
+proposed design and require further production
+validation.
